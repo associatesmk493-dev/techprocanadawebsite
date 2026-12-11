@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
-import { LayoutGrid, Menu, X, Phone, MapPin, Mail, Linkedin, ArrowUpRight, ArrowUp, Sun, Moon, Search, ClipboardList } from 'lucide-react';
+import { Menu, X, Phone, MapPin, Mail, Linkedin, ArrowUpRight, ArrowUp, Sun, Moon, Search, ClipboardList } from 'lucide-react';
 import { LOGO, NAV, SITE, img, type Go, type PageId } from './data';
 import { ease } from './ui';
 import { useI18n } from './i18n';
@@ -60,9 +60,7 @@ export function Navbar({ page, go, chrome }: { page: PageId; go: Go; chrome: Chr
 
           <div className="flex items-center">
             <span className="my-4 mr-6 hidden w-px self-stretch bg-white/15 xl:block" />
-            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="hidden pr-6 text-base font-medium text-white md:block">Tel. {SITE.phone}</a>
-            <span className="my-4 hidden w-px self-stretch bg-white/15 xl:block" />
-            <button onClick={() => nav('contact')} aria-label={t('Contact')} className="ml-4 hidden h-11 w-11 items-center justify-center text-white transition-colors hover:text-[#ee0d08] xl:flex cursor-pointer"><LayoutGrid className="h-7 w-7" strokeWidth={1.75} /></button>
+            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="hidden text-base font-medium text-white md:block">Tel. {SITE.phone}</a>
             <button onClick={() => setOpen(true)} aria-label={t('Open menu')} title={t('Menu')} className="flex h-11 w-11 items-center justify-center text-white lg:hidden cursor-pointer"><Menu className="h-6 w-6" /></button>
           </div>
         </div>
@@ -98,10 +96,10 @@ export function Footer({ go }: { go: Go }) {
   return (
     <footer className="relative isolate overflow-hidden bg-[#142340] text-white">
       <img src="/orig/footerbg.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
-            <div className="mx-auto max-w-7xl px-6 pt-12 lg:px-10 lg:pt-20">
-        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-4">
+            <div className="mx-auto max-w-[88rem] px-6 pt-6 lg:px-10 xl:px-[5%]">
+        <div className="grid gap-10 py-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <img src={LOGO} alt="TechPro Industries Inc." className="h-16 w-auto" />
+            <img src={LOGO} alt="TechPro Industries Inc." className="h-24 w-auto sm:h-28" />
             <p className="mt-5 text-sm leading-relaxed text-white/60">{t(SITE.tagline)}</p>
           </div>
           <div>
