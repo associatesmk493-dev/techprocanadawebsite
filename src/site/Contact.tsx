@@ -134,12 +134,6 @@ export function Contact() {
                 <a href={SITE.mapUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-brand hover:underline">{t('View Location')} <ArrowUpRight className="h-4 w-4" /></a>
               </Spot>
             </Reveal>
-            <Reveal delay={0.15}>
-              <div className="mt-4 overflow-hidden rounded-3xl bg-teal-900 shadow-sm ring-1 ring-navy/10">
-                <iframe title={t('Map showing the TechPro office')} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="map-frame block h-64 w-full border-0 sm:h-72"
-                  src={`https://www.google.com/maps?q=${encodeURIComponent('1060 Meyerside Drive, Mississauga, ON L5T 1J4, Canada')}&z=15&output=embed`} />
-              </div>
-            </Reveal>
             <div className="mt-4 grid gap-4">
               {SITE.contacts.map((c, k) => (
                 <Reveal key={c.name} delay={0.2 + k * 0.1}>
@@ -154,6 +148,12 @@ export function Contact() {
                 </Reveal>
               ))}
             </div>
+            <Reveal delay={0.15}>
+              <div className="mt-4 overflow-hidden rounded-3xl bg-teal-900 shadow-sm ring-1 ring-navy/10">
+                <iframe title={t('Map showing the TechPro office')} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="map-frame block h-64 w-full border-0 sm:h-72"
+                  src={`https://www.google.com/maps?q=${encodeURIComponent('1060 Meyerside Drive, Mississauga, ON L5T 1J4, Canada')}&z=15&output=embed`} />
+              </div>
+            </Reveal>
           </div>
 
           <Reveal delay={0.1}>
