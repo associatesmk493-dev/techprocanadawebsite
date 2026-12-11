@@ -96,7 +96,7 @@ export function Footer({ go }: { go: Go }) {
   return (
     <footer className="relative isolate overflow-hidden bg-[#142340] text-white">
       <img src="/orig/footerbg.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
-            <div className="mx-auto max-w-[88rem] px-6 pt-6 lg:px-10 xl:px-[5%]">
+            <div className="w-full px-6 pt-6 lg:px-10 xl:px-[4%]">
         <div className="grid gap-10 py-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <img src={LOGO} alt="TechPro Industries Inc." className="h-24 w-auto sm:h-28" />
@@ -124,7 +124,7 @@ export function Footer({ go }: { go: Go }) {
           </div>
         </div>
       </div>
-      <div className="flex flex-col items-center justify-center gap-3 border-t border-white/10 px-6 py-5 pb-8 text-center text-xs text-white sm:flex-row lg:px-10">
+      <div className="flex flex-col items-center justify-center gap-3 border-t border-white/10 px-6 py-5 pb-8 text-center text-xs text-white sm:flex-row lg:px-10 xl:px-[4%]">
         <p>© 2026 TechPro Industries Inc. {t('Developed By')} <a href="https://handysolver.com/" target="_blank" rel="noreferrer" className="font-semibold text-brand underline-offset-4 transition-colors hover:text-brand hover:underline">handysolver.</a></p>
               </div>
     </footer>
