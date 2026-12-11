@@ -52,16 +52,16 @@ export function Button({ children, onClick, variant = 'brand', className = '', a
     y.set((e.clientY - r.top - r.height / 2) * 0.28);
   };
   const styles = {
-    brand: 'bg-brand text-white shadow-[0_10px_40px_-10px_rgba(238,43,54,.7)] hover:bg-brand-dark',
+    brand: 'bg-brand text-white hover:bg-brand-dark',
     dark: 'bg-ink text-white hover:bg-teal-800',
     light: 'bg-white text-navy hover:bg-white/90',
     ghost: 'glass text-white hover:bg-white/15',
   }[variant];
   return (
     <motion.button type={type} onClick={onClick} onMouseMove={move} onMouseLeave={() => { x.set(0); y.set(0); }} style={{ x: sx, y: sy }} whileTap={{ scale: 0.96 }}
-      className={`btn-sweep group relative inline-flex min-h-12 items-center gap-3 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${styles} ${className}`}>
+      className={`btn-sweep group relative inline-flex min-h-12 items-center gap-3 overflow-hidden tp-btn px-9 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${styles} ${className}`}>
       <span className="relative">{children}</span>
-      {arrow && <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-white/20 transition-transform duration-300 group-hover:translate-x-1"><ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>}
+      {arrow && <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />}
     </motion.button>
   );
 }
@@ -195,26 +195,22 @@ export function Process({ steps, long }: { steps: { n: string; title: string; te
 export function CtaBand({ go, label = 'Contact Us', question = false }: { go: (p: 'contact') => void; label?: string; question?: boolean }) {
   const { t } = useI18n();
   return (
-    <section className="relative isolate overflow-hidden bg-teal-950 px-6 py-6 lg:px-10">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-[#c61c27] to-[#7d0f17] px-6 py-16 text-white sm:rounded-[2.5rem] sm:px-14 sm:py-24">
-        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full border-[44px] border-white/10 spin-slow" />
-        <div className="blueprint absolute inset-0 opacity-50" />
-        <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-          <div>
-            {question ? (
-              <>
-                <SplitHeading text={t('Have any Question?')} className="max-w-3xl text-3xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl" />
-                <p className="mt-5 max-w-xl text-lg text-white/85">{t("We're here to help. Fill out the form, and our team will get back to you soon.")}</p>
-              </>
-            ) : (
-              <>
-                <Eyebrow light>{t('Start Your Project')}</Eyebrow>
-                <SplitHeading text={t('Metallurgical products of the highest class')} className="mt-5 max-w-3xl text-3xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl" />
-              </>
-            )}
-          </div>
-          <Button variant="light" onClick={() => go('contact')}>{t(label)}</Button>
-        </div>
+    <section className="relative isolate bg-white px-6 py-10 lg:px-10">
+      <div className="relative isolate mx-auto max-w-7xl overflow-hidden bg-teal-950 px-6 py-14 text-white sm:px-12 sm:py-20">
+        <img src="/orig/banner.jpg" alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 to-black/10" />
+        {question ? (
+          <>
+            <h2 className="max-w-3xl text-3xl font-bold sm:text-5xl">{t('Have any Question?')}</h2>
+            <p className="mt-4 max-w-xl text-lg text-white/85">{t("We're here to help. Fill out the form, and our team will get back to you soon.")}</p>
+          </>
+        ) : (
+          <>
+            <p className="text-xs text-white/80">{t('Start Your Project')}</p>
+            <h2 className="mt-3 max-w-xl text-3xl font-bold leading-tight sm:text-5xl">{t('Metallurgical products of the highest class')}</h2>
+          </>
+        )}
+        <div className="mt-8"><Button onClick={() => go('contact')}>{t(label)}</Button></div>
       </div>
     </section>
   );

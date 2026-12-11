@@ -61,23 +61,6 @@ export function Gallery() {
     <>
       <PageHero eyebrow={t('Gallery')} title={t('Gallery')} image="g28" />
       <section className="bg-mist pb-14 sm:pb-20">
-        <div className="top-[var(--sticky-top,76px)] z-30 border-b border-navy/10 bg-mist/85 backdrop-blur-xl transition-[top] duration-500 sm:sticky">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-            <div role="tablist" aria-label={t('Photo categories')} className="no-scrollbar flex gap-2 overflow-x-auto">
-              {[{ id: 'all', label: 'All photos' }, ...GALLERY_CATS].map((c) => (
-                <button key={c.id} role="tab" aria-selected={cat === c.id} onClick={() => setCat(c.id)} className={`relative shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${cat === c.id ? 'text-white' : 'text-navy/70 hover:text-navy'}`}>
-                  {cat === c.id && <motion.span layoutId="gchip" transition={{ type: 'spring', stiffness: 400, damping: 34 }} className="absolute inset-0 rounded-full bg-ink" />}
-                  <span className="relative">{t(c.label)} <span className="mono ml-1 text-[10px] opacity-60">{count(c.id)}</span></span>
-                </button>
-              ))}
-            </div>
-            <label className="relative block lg:w-72">
-              <span className="sr-only">{t('Search photos')}</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-navy/50" aria-hidden="true" />
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Search photos')} className="h-11 w-full rounded-full border border-navy/15 bg-white pl-11 pr-4 text-[16px] outline-none transition-colors focus:border-brand" />
-            </label>
-          </div>
-        </div>
         <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-10">
           {items.length === 0 ? (
             <p className="py-20 text-center text-navy/60" role="status">{t('No photos match your search.')}</p>

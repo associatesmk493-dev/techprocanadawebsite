@@ -100,7 +100,7 @@ export function Contact() {
         const dash = (v: string) => v || '—';
         const params = {
           name: `${g('First Name')} ${g('Last Name')}`.trim(), email: g('Email'), reply_to: g('Email'), to_email: g('Email'), location: dash(location),
-          machines: dash(machines.join(', ')), message: g('Message'), language: lang === 'fr' ? 'French' : 'English', sent_from: window.location.origin,
+          phone: '—', page: 'Contact page', message: g('Message'), language: lang === 'fr' ? 'French' : 'English', sent_from: window.location.origin,
           date: new Date().toLocaleString('en-CA', { dateStyle: 'long', timeStyle: 'short' }),
         };
         const r = await ejsSend(EJS.template, params);
@@ -131,7 +131,7 @@ export function Contact() {
             <Reveal delay={0.1}>
               <Spot className="glass-light mt-5 rounded-3xl p-6">
                 <p className="flex gap-3 leading-relaxed text-navy/80"><MapPin className="mt-1 h-5 w-5 shrink-0 text-brand" />{SITE.address}</p>
-                <a href={SITE.mapUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">{t('View Location')} <ArrowUpRight className="h-4 w-4" /></a>
+                <a href={SITE.mapUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-brand hover:underline">{t('View Location')} <ArrowUpRight className="h-4 w-4" /></a>
               </Spot>
             </Reveal>
             <Reveal delay={0.15}>
@@ -148,8 +148,8 @@ export function Contact() {
                       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand font-display text-lg font-bold">{c.name[0]}</span>
                       <h3 className="text-xl font-bold">{c.name}</h3>
                     </div>
-                    <a href={`mailto:${c.email}`} className="mt-4 flex items-center gap-3 text-sm text-white/75 hover:text-white"><Mail className="h-4 w-4 text-brand" />{c.email}</a>
-                    <a href={`tel:${c.phone.replace(/\D/g, '')}`} className="mt-2 flex items-center gap-3 text-sm text-white/75 hover:text-white"><Phone className="h-4 w-4 text-brand" />{c.phone}</a>
+                    <a href={`mailto:${c.email}`} className="mt-3 flex items-center gap-3 py-2 text-sm text-white/75 hover:text-white"><Mail className="h-4 w-4 text-brand" />{c.email}</a>
+                    <a href={`tel:${c.phone.replace(/\D/g, '')}`} className="flex items-center gap-3 py-2 text-sm text-white/75 hover:text-white"><Phone className="h-4 w-4 text-brand" />{c.phone}</a>
                   </Spot>
                 </Reveal>
               ))}
@@ -171,30 +171,12 @@ export function Contact() {
                 ) : (
                   <motion.form key="form" ref={formRef} onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-7">
                     <div><h2 className="font-display text-3xl font-extrabold">{t('Get in Touch')}</h2><p className="mt-2 text-navy/60">{t("We'd love to hear from you. Fill out the form and we'll get back to you soon.")}</p></div>
-                    {machines.length > 0 && (
-                      <div className="rounded-2xl bg-brand/10 p-4">
-                        <p className="mono text-[11px] uppercase text-brand">{t('Your quote list')}</p>
-                        <ul className="mt-3 flex flex-wrap gap-2">
-                          {machines.map((n) => <li key={n} className="flex items-center gap-2 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-sm font-medium text-navy shadow-sm"><span>{t(n)}</span><button type="button" onClick={() => quote.remove(n)} aria-label={`${t('Remove')} ${t(n)}`} className="flex h-7 w-7 items-center justify-center rounded-full bg-navy/10 hover:bg-brand hover:text-white cursor-pointer"><X className="h-3.5 w-3.5" /></button></li>)}
-                        </ul>
-                      </div>
-                    )}
                     <div className="grid gap-7 sm:grid-cols-2"><Field label="First Name" name="First Name" required error={errors['First Name']} autoComplete="given-name" /><Field label="Last Name" name="Last Name" required error={errors['Last Name']} autoComplete="family-name" /></div>
                     <Field label="Address" name="Address" autoComplete="street-address" />
                     <div className="grid gap-7 sm:grid-cols-2"><Field label="State" name="State" /><Field label="Province" name="Province" autoComplete="address-level1" /></div>
                     <div className="grid gap-7 sm:grid-cols-2"><Field label="Postal code" name="Postal code" autoComplete="postal-code" /><Field label="Country" name="Country" autoComplete="country-name" /></div>
                     <Field label="Email" name="Email" type="email" required error={errors.Email} autoComplete="email" />
                     <Field label="Message" name="Message" area required error={errors.Message} defaultValue={firstMsg} />
-
-                    <div>
-                      <input ref={fileRef} id="f-file" type="file" name="attachment-ui" className="sr-only" accept=".pdf,.png,.jpg,.jpeg,.webp,.dwg,.dxf,.step,.stp,.igs,.iges,.zip,.doc,.docx,.xls,.xlsx" onChange={(e) => pickFile(e.target.files?.[0] ?? null)} />
-                      <label htmlFor="f-file" className="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-dashed border-navy/20 px-4 py-4 text-sm text-navy/70 transition-colors hover:border-brand hover:text-brand focus-within:border-brand">
-                        <Paperclip className="h-5 w-5 shrink-0" aria-hidden="true" />
-                        <span className="min-w-0 flex-1 truncate">{file ? file.name : t('Attach a drawing or document (optional, max 5 MB)')}</span>
-                        {file && <button type="button" onClick={(ev) => { ev.preventDefault(); pickFile(null); if (fileRef.current) fileRef.current.value = ''; }} aria-label={t('Remove file')} className="flex h-8 w-8 items-center justify-center rounded-full bg-navy/10 hover:bg-brand hover:text-white cursor-pointer"><X className="h-4 w-4" /></button>}
-                      </label>
-                      {fileErr && <p role="alert" className="mt-1.5 text-xs font-medium text-brand">{fileErr}</p>}
-                    </div>
 
                     <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                     <div className="flex flex-wrap items-center gap-5">

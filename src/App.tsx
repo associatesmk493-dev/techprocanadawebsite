@@ -1,7 +1,6 @@
 import { lazy, startTransition, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Navbar, Footer, MobileBar, Fabs, type Theme } from './site/Layout';
-import { CursorGlow, Preloader } from './site/ui';
+import { Navbar, Footer, type Theme } from './site/Layout';
 import { QuoteProvider, useQuote } from './site/quote';
 import { Home } from './site/Home';
 import { LANG_KEY, LangProvider } from './site/i18n';
@@ -41,7 +40,7 @@ function setMeta(sel: string, attr: string, val: string) {
 }
 
 function getTheme(): Theme {
-  try { const s = localStorage.getItem('tp-theme'); if (s === 'dark' || s === 'light') return s; } catch { /* ignore */ }
+  try {  } catch { /* ignore */ }
   return 'light';
 }
 
@@ -123,8 +122,7 @@ function AppInner() {
     return () => window.removeEventListener('popstate', on);
   }, []);
 
-  const go: Go = useCallback((p, m) => {
-    if (m) quote.add(m); // "Get details" on a machine puts it on the quote list
+  const go: Go = useCallback((p) => {
     window.history.pushState(null, '', pathFor(lang, p));
     startTransition(() => setLoc({ lang, page: p }));
     window.scrollTo({ top: 0 });
@@ -173,8 +171,6 @@ function AppInner() {
     <LangProvider lang={lang}>
       <MotionConfig reducedMotion="user">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:text-white">{lang === 'fr' ? 'Passer au contenu' : 'Skip to content'}</a>
-        <Preloader logo={LOGO} />
-        <CursorGlow />
         <Navbar page={page} go={go} chrome={{ onLang, theme, onTheme, onSearch: () => setSearchOpen(true) }} />
         <main id="main">
           <div key={`${lang}-${page}`}>
@@ -191,12 +187,6 @@ function AppInner() {
           </div>
         </main>
         <Footer go={go} />
-        <MobileBar page={page} go={go} />
-        <Fabs page={page} go={go} />
-        <LangSuggest lang={lang} onSwitch={onLang} />
-        <AnimatePresence>
-          {searchOpen && <Suspense fallback={null}><SearchPalette onClose={() => setSearchOpen(false)} go={go} onLang={onLang} onTheme={onTheme} theme={theme} /></Suspense>}
-        </AnimatePresence>
       </MotionConfig>
     </LangProvider>
   );

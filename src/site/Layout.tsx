@@ -13,9 +13,9 @@ function Controls({ onLang, theme, onTheme, onSearch, className = '' }: Chrome &
   const { lang, t } = useI18n();
   return (
     <div className={`flex items-center gap-1.5 ${className}`}>
-      <button onClick={onSearch} aria-label={t('Search the site')} title={`${t('Search the site')} (Ctrl K)`} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer"><Search className="h-4 w-4" /></button>
+      <button onClick={onSearch} aria-label={t('Search the site')} title={`${t('Search the site')} (Ctrl K)`} className="flex h-10 w-10 items-center justify-center bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer"><Search className="h-4 w-4" /></button>
       <button onClick={onLang} lang={lang === 'en' ? 'fr' : 'en'} aria-label={lang === 'en' ? 'Passer au français' : 'Switch to English'} title={lang === 'en' ? 'Français' : 'English'} className="mono flex h-10 min-w-10 items-center justify-center rounded-full bg-white/10 px-3 text-[11px] font-bold text-white transition-colors hover:bg-white/20 cursor-pointer">{lang === 'en' ? 'FR' : 'EN'}</button>
-      <button onClick={onTheme} aria-label={theme === 'dark' ? t('Switch to light mode') : t('Switch to dark mode')} title={theme === 'dark' ? t('Light mode') : t('Dark mode')} className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer">{theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</button>
+      <button onClick={onTheme} aria-label={theme === 'dark' ? t('Switch to light mode') : t('Switch to dark mode')} title={theme === 'dark' ? t('Light mode') : t('Dark mode')} className="flex h-10 w-10 items-center justify-center bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer">{theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}</button>
     </div>
   );
 }
@@ -40,30 +40,24 @@ export function Navbar({ page, go, chrome }: { page: PageId; go: Go; chrome: Chr
 
   return (
     <>
-      <motion.header animate={{ y: hidden ? '-130%' : 0 }} transition={{ duration: 0.45, ease }} className="safe-top pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-        <div className={`pointer-events-auto relative mx-auto flex max-w-6xl items-center justify-between overflow-hidden rounded-full pl-3 pr-2 transition-all duration-500 sm:pl-5 ${scrolled ? 'glass bg-teal-950/70 py-1.5 shadow-2xl shadow-black/30' : 'border border-white/10 bg-teal-950/30 py-2.5 backdrop-blur-md'}`}>
+      <motion.header animate={{ y: hidden ? '-130%' : 0 }} transition={{ duration: 0.35, ease }} className="safe-top fixed inset-x-0 top-0 z-50 bg-teal-950 shadow-lg shadow-black/20">
+        <div className="mx-auto flex max-w-[88rem] items-center justify-between px-4 py-2 sm:px-8">
           <button onClick={() => nav('home')} aria-label={t('TechPro Industries home')} className="cursor-pointer">
-            <img src={LOGO} alt="TechPro Industries Inc." className={`w-auto transition-all duration-500 ${scrolled ? 'h-10 sm:h-12' : 'h-12 sm:h-14'}`} />
+            <img src={LOGO} alt="TechPro Industries Inc." className="h-14 w-auto sm:h-[4.25rem]" />
           </button>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label={t('Primary')}>
+          <nav className="hidden items-center gap-9 lg:flex" aria-label={t('Primary')}>
             {NAV.map((n) => (
-              <button key={n.id} onClick={() => nav(n.id)} className="relative rounded-full px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:text-white cursor-pointer">
-                {page === n.id && <motion.span layoutId="nav-pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="absolute inset-0 rounded-full bg-white/12 ring-1 ring-white/15" />}
-                <span className="relative">{t(n.label)}</span>
-              </button>
+              <button key={n.id} onClick={() => nav(n.id)} className={`border-b-2 py-1 text-sm font-medium transition-colors cursor-pointer ${page === n.id ? 'border-brand text-white' : 'border-transparent text-white/85 hover:text-white'}`}>{t(n.label)}</button>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Controls {...chrome} />
-            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="hidden items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(238,43,54,.8)] transition-colors hover:bg-brand-dark md:flex">
-              <Phone className="h-4 w-4" /> {SITE.phone}
-            </a>
-            <button onClick={() => setOpen(true)} aria-label={t('Open menu')} title={t('Menu')} className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white lg:hidden cursor-pointer"><Menu className="h-5 w-5" /></button>
+          <div className="flex items-center gap-4">
+            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="hidden text-sm font-medium text-white md:block">Tel. {SITE.phone}</a>
+            <button onClick={() => setOpen(true)} aria-label={t('Open menu')} title={t('Menu')} className="flex h-11 w-11 items-center justify-center text-white lg:hidden cursor-pointer"><Menu className="h-6 w-6" /></button>
           </div>
-          <motion.div style={{ scaleX: progress }} className="absolute inset-x-6 bottom-0 h-px origin-left bg-gradient-to-r from-brand to-orange-400" />
         </div>
+        <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand" />
       </motion.header>
 
       <AnimatePresence>
@@ -83,8 +77,6 @@ export function Navbar({ page, go, chrome }: { page: PageId; go: Go; chrome: Chr
                 </motion.button>
               ))}
             </nav>
-            <Controls {...chrome} className="relative mt-6" />
-            <p className="relative mt-6 text-sm text-white/60">{SITE.phone} · {SITE.email}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -96,40 +88,39 @@ export function Footer({ go }: { go: Go }) {
   const { t } = useI18n();
   return (
     <footer className="relative isolate overflow-hidden bg-teal-950 text-white">
-      <img src={img('featuresBg', true)} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-10" loading="lazy" />
-      <div className="aurora -z-10 opacity-60"><i /><i /><i /></div>
-      <div className="mx-auto max-w-7xl px-6 pt-12 lg:px-10 lg:pt-20">
+      <img src="/orig/footerbg.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
+      <div className="absolute inset-0 -z-10 bg-black/60" />
+            <div className="mx-auto max-w-7xl px-6 pt-12 lg:px-10 lg:pt-20">
         <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <img src={LOGO} alt="TechPro Industries Inc." className="h-16 w-auto" />
             <p className="mt-5 text-sm leading-relaxed text-white/60">{t(SITE.tagline)}</p>
           </div>
           <div>
-            <h4 className="mono text-[11px] uppercase text-brand">{t('Useful Links')}</h4>
-            <ul className="mt-5 space-y-3 text-sm">
+            <h4 className="text-xl font-bold text-white">{t('Useful Links')}</h4>
+            <ul className="mt-4 space-y-1 text-sm">
               {[{ id: 'home' as PageId, label: 'Home' }, ...NAV].map((n) => (
-                <li key={n.id}><button onClick={() => go(n.id)} className="text-white/75 transition-all hover:translate-x-1.5 hover:text-white cursor-pointer">{t(n.label)}</button></li>
+                <li key={n.id}><button onClick={() => go(n.id)} className="inline-block py-1.5 text-white/75 transition-all hover:translate-x-1.5 hover:text-white cursor-pointer">{t(n.label)}</button></li>
               ))}
             </ul>
           </div>
           <div>
-            <h4 className="mono text-[11px] uppercase text-brand">{t('Office Address')}</h4>
+            <h4 className="text-xl font-bold text-white">{t('Office Address')}</h4>
             <p className="mt-5 flex gap-3 text-sm leading-relaxed text-white/75"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />{SITE.address}</p>
-            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="mt-3 flex gap-3 text-base font-semibold text-white hover:text-brand"><Phone className="h-4 w-4 text-brand" />{SITE.phone}</a>
+            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="mt-2 flex gap-3 py-1.5 text-base font-semibold text-white hover:text-brand"><Phone className="h-4 w-4 text-brand" />{SITE.phone}</a>
           </div>
           <div>
-            <h4 className="mono text-[11px] uppercase text-brand">{t('Email Address')}</h4>
+            <h4 className="text-xl font-bold text-white">{t('Email Address')}</h4>
             <p className="mt-5 text-sm text-white/60">{t('Interested in working with us?')}</p>
-            <a href={`mailto:${SITE.email}`} className="mt-2 flex gap-3 text-base font-semibold text-white hover:text-brand"><Mail className="h-4 w-4 text-brand" />{SITE.email}</a>
-            <h4 className="mono mt-8 text-[11px] uppercase text-brand">{t('Follow Us')}</h4>
-            <a href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label={t('TechPro Industries on LinkedIn')} className="glass mt-4 inline-flex h-12 w-12 items-center justify-center rounded-full transition-all hover:-translate-y-1 hover:bg-brand"><Linkedin className="h-5 w-5" /></a>
+            <a href={`mailto:${SITE.email}`} className="mt-1 flex gap-3 py-1.5 text-base font-semibold text-white hover:text-brand"><Mail className="h-4 w-4 text-brand" />{SITE.email}</a>
+            <h4 className="mt-8 text-xl font-bold text-white">{t('Follow Us')}</h4>
+            <a href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label={t('TechPro Industries on LinkedIn')} className="mt-4 inline-flex h-10 w-10 items-center justify-center bg-white/10 transition-colors hover:bg-brand"><Linkedin className="h-5 w-5" /></a>
           </div>
         </div>
       </div>
-      <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 px-6 py-5 pb-24 text-center text-xs text-white/50 sm:flex-row lg:pb-5 lg:px-10">
-        <p>© 2026 TechPro Industries Inc. {t('Developed By')} <a href="https://handysolver.com/" target="_blank" rel="noreferrer" className="font-semibold text-white/80 underline-offset-4 transition-colors hover:text-brand hover:underline">handysolver.</a></p>
-        <p className="flex gap-5"><button onClick={() => go('privacy')} className="transition-colors hover:text-white cursor-pointer">{t('Privacy Policy')}</button><button onClick={() => go('terms')} className="transition-colors hover:text-white cursor-pointer">{t('Terms of Use')}</button></p>
-      </div>
+      <div className="flex flex-col items-center justify-center gap-3 border-t border-white/10 px-6 py-5 pb-8 text-center text-xs text-white sm:flex-row lg:px-10">
+        <p>© 2026 TechPro Industries Inc. {t('Developed By')} <a href="https://handysolver.com/" target="_blank" rel="noreferrer" className="font-semibold text-brand underline-offset-4 transition-colors hover:text-brand hover:underline">handysolver.</a></p>
+              </div>
     </footer>
   );
 }
