@@ -154,6 +154,48 @@ function QuestionForm() {
   );
 }
 
+export function BenefitProcessForm({ long }: { long?: string[] }) {
+  const { t } = useI18n();
+  return (
+    <>
+      <section className="relative isolate overflow-hidden bg-navy py-16 text-white sm:py-24">
+        <img src="/orig/featuresbg.png" alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <span className="inline-block bg-white/10 px-3 py-1 text-xs font-semibold uppercase text-brand">{t('Our Benefit')}</span>
+          <h2 className="mb-10 mt-5 max-w-3xl text-3xl font-bold sm:text-5xl">{t('Additional Capabilities Across')} <span className="text-brand">{t('All Sectors')}</span></h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {BENEFITS.map((b, k) => { const I = BENEFIT_ICONS[k]; return (
+              <Reveal key={b} delay={(k % 2) * 0.06}><div className="flex h-full items-center gap-4 rounded-sm bg-white px-5 py-5 text-navy transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"><span className="flex h-10 w-10 shrink-0 items-center justify-center bg-brand/10 text-brand"><I className="h-5 w-5" /></span><span className="text-sm font-semibold sm:text-base">{t(b)}</span></div></Reveal>
+            ); })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 sm:py-24">
+        <div className="mx-auto max-w-5xl px-6 lg:px-10">
+          <Reveal><h2 className="text-3xl font-bold text-navy sm:text-4xl">{t('Project implementation process')}</h2></Reveal>
+          <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+            {PROCESS.map((p, k) => (
+              <Reveal key={p.n} delay={(k % 2) * 0.08}>
+                <div className="flex items-center gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{p.n}</span><span className="text-3xl font-bold text-navy/10">{t('Step').toUpperCase()}</span></div>
+                <h3 className="mt-3 text-xl font-bold text-navy">{t(p.title)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-navy/65">{t(long ? long[k] : p.text)}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal>
+            <div className="mt-14 border-t-2 border-brand bg-white p-6 shadow-lg sm:p-8">
+              <h3 className="text-2xl font-bold text-navy">{t('Have any Question?')}</h3>
+              <p className="mb-6 mt-2 text-sm italic text-navy/60">{t("We're here to help. Fill out the form, and our team will get back to you soon.")}</p>
+              <QuestionForm />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export function Machines({ go }: { go: Go }) {
   const { t, spec } = useI18n();
   return (
@@ -194,40 +236,7 @@ export function Machines({ go }: { go: Go }) {
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-navy py-16 text-white sm:py-24">
-        <img src="/orig/featuresbg.png" alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <span className="inline-block bg-white/10 px-3 py-1 text-xs font-semibold uppercase text-brand">{t('Our Benefit')}</span>
-          <h2 className="mb-10 mt-5 max-w-3xl text-3xl font-bold sm:text-5xl">{t('Additional Capabilities Across')} <span className="text-brand">{t('All Sectors')}</span></h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {BENEFITS.map((b, k) => { const I = BENEFIT_ICONS[k]; return (
-              <Reveal key={b} delay={(k % 2) * 0.06}><div className="flex h-full items-center gap-4 rounded-sm bg-white px-5 py-5 text-navy transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"><span className="flex h-10 w-10 shrink-0 items-center justify-center bg-brand/10 text-brand"><I className="h-5 w-5" /></span><span className="text-sm font-semibold sm:text-base">{t(b)}</span></div></Reveal>
-            ); })}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <Reveal><h2 className="text-3xl font-bold text-navy sm:text-4xl">{t('Project implementation process')}</h2></Reveal>
-          <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2">
-            {PROCESS.map((p, k) => (
-              <Reveal key={p.n} delay={(k % 2) * 0.08}>
-                <div className="flex items-center gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">{p.n}</span><span className="text-3xl font-bold text-navy/10">{t('Step').toUpperCase()}</span></div>
-                <h3 className="mt-3 text-xl font-bold text-navy">{t(p.title)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-navy/65">{t(p.text)}</p>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal>
-            <div className="mt-14 border-t-2 border-brand bg-white p-6 shadow-lg sm:p-8">
-              <h3 className="text-2xl font-bold text-navy">{t('Have any Question?')}</h3>
-              <p className="mb-6 mt-2 text-sm italic text-navy/60">{t("We're here to help. Fill out the form, and our team will get back to you soon.")}</p>
-              <QuestionForm />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <BenefitProcessForm />
     </>
   );
 }
@@ -268,20 +277,7 @@ export function Services({ go }: { go: Go }) {
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-teal-950 py-16 text-white sm:py-24">
-        <div className="aurora -z-10"><i /><i /><i /></div>
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <Reveal><Eyebrow light>{t('Our Benefit')}</Eyebrow></Reveal>
-          <SplitHeading text={t('Additional Capabilities Across All Sectors')} className="mb-10 mt-5 max-w-3xl text-3xl font-extrabold sm:text-5xl" />
-          <div className="mb-20 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {BENEFITS.map((b, k) => <Reveal key={b} delay={k * 0.05}><div className="glass flex h-full items-center gap-3 rounded-2xl px-5 py-4 text-sm"><span className="h-2 w-2 shrink-0 rotate-45 bg-brand" />{t(b)}</div></Reveal>)}
-          </div>
-          <Reveal><Eyebrow light>{t('Work Process')}</Eyebrow></Reveal>
-          <SplitHeading text={t('Project implementation process')} className="mb-12 mt-5 text-3xl font-extrabold sm:text-5xl" />
-          <Process steps={PROCESS} long={PROCESS_LONG} />
-        </div>
-      </section>
-      <CtaBand go={go} question />
+      <BenefitProcessForm long={PROCESS_LONG} />
     </>
   );
 }

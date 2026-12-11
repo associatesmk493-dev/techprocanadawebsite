@@ -98,14 +98,10 @@ export function Home({ go }: { go: Go }) {
       {/* Who we are */}
       <section className="bg-white">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20 lg:px-10">
-          <Reveal>
-            <div className="relative pb-12 pr-8 sm:pr-14">
-              <img src="/orig/who1.jpg" alt={t('Building Quality Industrial')} className="aspect-[4/5] w-full rounded-md object-cover" />
-              <div className="absolute bottom-0 right-0 w-[52%]">
-                <img src="/orig/who2.jpg" alt={t('Quality Control System')} loading="lazy" className="aspect-[4/3] w-full rounded-md border-8 border-white object-cover shadow-xl" />
-              </div>
-            </div>
-          </Reveal>
+          <div className="relative aspect-[27/20] w-full">
+            <motion.img src="/orig/who1.jpg" alt={t('Building Quality Industrial')} initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8, ease }} className="absolute left-0 top-0 aspect-[4/3] w-[53%] rounded-[2px] object-cover" />
+            <motion.img src="/orig/who2.jpg" alt={t('Quality Control System')} loading="lazy" initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.9, ease, delay: 0.15 }} className="absolute bottom-0 right-0 aspect-[4/3] w-[67%] rounded-[2px] border-2 border-white object-cover shadow-lg" />
+          </div>
           <div>
             <Reveal><span className="inline-block bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">{t('Who We Are')}</span></Reveal>
             <SplitHeading text={t('Independent. Reliable. Machining with Purpose.')} className="mt-5 text-3xl font-bold leading-tight text-navy sm:text-5xl" />
@@ -125,16 +121,16 @@ export function Home({ go }: { go: Go }) {
 
       {/* Capabilities */}
       <section className="relative overflow-hidden bg-teal-950 text-white">
-        <div className="mx-auto grid max-w-7xl items-center lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="px-6 py-16 sm:py-24 lg:px-10">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="px-6 py-16 sm:py-24 lg:py-28 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pr-10">
             <span className="inline-block bg-white/10 px-3 py-1 text-xs font-semibold text-brand">{t('Our Specialized Capabilities')}</span>
             <SplitHeading text={t('Built to serve every industrial need.')} className="mt-5 max-w-xl text-3xl font-bold leading-tight sm:text-5xl" />
-            <Reveal delay={0.15}><p className="mt-5 max-w-xl text-white/80">{t('We tackle industry’s toughest machining demands —empowering innovation with scalable, high-performance manufacturing solutions.')}</p></Reveal>
+            <Reveal delay={0.15}><p className="mt-5 max-w-xl text-white/85">{t('We tackle industry’s toughest machining demands —empowering innovation with scalable, high-performance manufacturing solutions.')}</p></Reveal>
             <ul className="mt-8 max-w-xl">
               {CAPABILITIES.map((c) => (
                 <li key={c.n} className="border-b border-white/15">
-                  <button onClick={() => go('services')} className="group flex w-full items-center gap-5 py-5 text-left text-lg font-bold cursor-pointer">
-                    <span className="text-base font-medium text-white/80">{c.n}</span>
+                  <button onClick={() => go('services')} className="group flex w-full items-center gap-5 py-5 text-left text-lg font-bold cursor-pointer sm:text-xl">
+                    <span className="w-8 text-base font-medium text-white/90">{c.n}</span>
                     <span className="flex-1">{t(c.title)}</span>
                     <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </button>
@@ -143,9 +139,9 @@ export function Home({ go }: { go: Go }) {
             </ul>
             <div className="mt-10"><Button onClick={() => go('services')}>{t('Explore More')}</Button></div>
           </div>
-          <div className="hidden h-full min-h-[34rem] lg:block">
-            <img src="/orig/cap.jpg" alt={t('High-Precision CNC and Manual Machining')} loading="lazy" className="h-full w-full rounded-l-[12rem] object-cover" />
-          </div>
+          <motion.div initial={{ y: 140, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 1, ease }} className="hidden min-h-[34rem] overflow-hidden rounded-l-[50%] lg:block">
+            <img src="/orig/cap.jpg" alt={t('High-Precision CNC and Manual Machining')} loading="lazy" className="h-full w-full object-cover" />
+          </motion.div>
         </div>
       </section>
 

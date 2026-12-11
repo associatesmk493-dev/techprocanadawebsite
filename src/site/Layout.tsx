@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
-import { Menu, X, Phone, MapPin, Mail, Linkedin, ArrowUpRight, ArrowUp, Sun, Moon, Search, ClipboardList } from 'lucide-react';
+import { LayoutGrid, Menu, X, Phone, MapPin, Mail, Linkedin, ArrowUpRight, ArrowUp, Sun, Moon, Search, ClipboardList } from 'lucide-react';
 import { LOGO, NAV, SITE, img, type Go, type PageId } from './data';
 import { ease } from './ui';
 import { useI18n } from './i18n';
@@ -41,19 +41,28 @@ export function Navbar({ page, go, chrome }: { page: PageId; go: Go; chrome: Chr
   return (
     <>
       <motion.header animate={{ y: hidden ? '-130%' : 0 }} transition={{ duration: 0.35, ease }} className="safe-top fixed inset-x-0 top-0 z-50 bg-teal-950 shadow-lg shadow-black/20">
-        <div className="mx-auto flex max-w-[88rem] items-center justify-between px-4 py-2 sm:px-8">
-          <button onClick={() => nav('home')} aria-label={t('TechPro Industries home')} className="cursor-pointer">
-            <img src={LOGO} alt="TechPro Industries Inc." className="h-14 w-auto sm:h-[4.25rem]" />
-          </button>
+        <div className="flex h-20 items-stretch justify-between px-4 sm:h-24 sm:px-8 xl:h-[7.4rem] xl:px-[5%]">
+          <div className="flex items-center">
+            <button onClick={() => nav('home')} aria-label={t('TechPro Industries home')} className="cursor-pointer pr-0 xl:pr-10">
+              <img src={LOGO} alt="TechPro Industries Inc." className="h-14 w-auto sm:h-16 xl:h-[5.75rem]" />
+            </button>
+            <span className="my-4 hidden w-px self-stretch bg-white/15 xl:block" />
+          </div>
 
-          <nav className="hidden items-center gap-9 lg:flex" aria-label={t('Primary')}>
+          <nav className="hidden flex-1 items-stretch pl-4 lg:flex xl:pl-6" aria-label={t('Primary')}>
             {NAV.map((n) => (
-              <button key={n.id} onClick={() => nav(n.id)} className={`border-b-2 py-1 text-sm font-medium transition-colors cursor-pointer ${page === n.id ? 'border-brand text-white' : 'border-transparent text-white/85 hover:text-white'}`}>{t(n.label)}</button>
+              <button key={n.id} onClick={() => nav(n.id)} className={`relative px-4 text-[15px] font-medium transition-colors cursor-pointer xl:px-[26px] xl:text-lg ${page === n.id ? 'text-[#ee0d08]' : 'text-white hover:text-white/70'}`}>
+                {page === n.id && <span className="absolute left-1/2 top-2 -translate-x-1/2 border-x-[5px] border-t-[6px] border-x-transparent border-t-[#ee0d08]" />}
+                {t(n.label)}
+              </button>
             ))}
           </nav>
 
-          <div className="flex items-center gap-4">
-            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="hidden text-sm font-medium text-white md:block">Tel. {SITE.phone}</a>
+          <div className="flex items-center">
+            <span className="my-4 mr-6 hidden w-px self-stretch bg-white/15 xl:block" />
+            <a href={`tel:${SITE.phone.replace(/\D/g, '')}`} className="hidden pr-6 text-base font-medium text-white md:block">Tel. {SITE.phone}</a>
+            <span className="my-4 hidden w-px self-stretch bg-white/15 xl:block" />
+            <button onClick={() => nav('contact')} aria-label={t('Contact')} className="ml-4 hidden h-11 w-11 items-center justify-center text-white transition-colors hover:text-[#ee0d08] xl:flex cursor-pointer"><LayoutGrid className="h-7 w-7" strokeWidth={1.75} /></button>
             <button onClick={() => setOpen(true)} aria-label={t('Open menu')} title={t('Menu')} className="flex h-11 w-11 items-center justify-center text-white lg:hidden cursor-pointer"><Menu className="h-6 w-6" /></button>
           </div>
         </div>
@@ -87,9 +96,8 @@ export function Navbar({ page, go, chrome }: { page: PageId; go: Go; chrome: Chr
 export function Footer({ go }: { go: Go }) {
   const { t } = useI18n();
   return (
-    <footer className="relative isolate overflow-hidden bg-teal-950 text-white">
+    <footer className="relative isolate overflow-hidden bg-[#142340] text-white">
       <img src="/orig/footerbg.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
-      <div className="absolute inset-0 -z-10 bg-black/60" />
             <div className="mx-auto max-w-7xl px-6 pt-12 lg:px-10 lg:pt-20">
         <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-4">
           <div>
